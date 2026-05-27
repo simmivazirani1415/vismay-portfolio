@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vismay Divakar Pujari — Marketing Research & Consumer Insights</title>
+<meta name="description" content="Vismay Divakar Pujari — Marketing Research & Consumer Insights professional. Turning data into decisions." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --ink: #0a0a0a;
+    --paper: #fafafa;
+    --line: #e4e4e4;
+    --line-dark: #1c1c1c;
+    --muted: #6b6b6b;
+    --muted-dark: #9a9a9a;
+    --max: 1240px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--black); color: var(--white); }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* ---------- Animated grid background ---------- */
+  .grid-bg {
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .grid-fade {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 0%, transparent 0%, rgba(255,255,255,0.6) 70%, var(--white) 100%);
+    pointer-events: none;
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem clamp(1.5rem, 5vw, 4rem);
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, padding 0.3s, background 0.3s;
+  }
+  .nav.scrolled { border-color: var(--line); padding-top: 0.85rem; padding-bottom: 0.85rem; }
+  .nav-logo { font-family: "Playfair Display", serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .nav-logo span { font-weight: 400; font-style: italic; }
+  .nav-links { display: flex; gap: 2.1rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    position: relative;
+    padding: 0.2rem 0;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--black);
+    transition: width 0.3s var(--ease);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    border: 1px solid var(--black);
+    padding: 0.5rem 1.1rem !important;
+    border-radius: 0;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .nav-cta::after { display: none; }
+  .nav-cta:hover { background: var(--black); color: var(--white); }
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 6px; }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--ink); transition: 0.3s; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.95rem 1.9rem;
+    border: 1px solid var(--black);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s var(--ease);
+    z-index: 0;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+    z-index: -1;
+  }
+  .btn:hover::before { transform: scaleX(1); }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-dark::before { background: var(--white); }
+  .btn-dark:hover { color: var(--black); }
+  .btn-light { background: transparent; color: var(--black); }
+  .btn-light:hover { color: var(--white); }
+  .btn .arrow { transition: transform 0.4s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 11rem 0 6rem; position: relative; }
+  .hero-credibility { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.8rem; }
+  .hero-credibility .dot { width: 7px; height: 7px; background: var(--black); border-radius: 50%; animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .hero-name { font-size: clamp(1rem, 2.2vw, 1.25rem); font-family: "DM Sans"; font-weight: 600; letter-spacing: 0.04em; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 7.5vw, 6rem);
+    margin: 1rem 0 1.4rem;
+    max-width: 16ch;
+  }
+  .typed-wrap { min-height: 1.2em; display: block; }
+  .typed { border-right: 3px solid var(--black); padding-right: 4px; }
+  .typed.done { border-right-color: transparent; }
+  .hero-lede { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); max-width: 56ch; margin-bottom: 2.4rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4.5rem; }
+
+  /* Metrics */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .metric { padding: 2rem 1.5rem 0.5rem 0; border-right: 1px solid var(--line); }
+  .metric:last-child { border-right: 0; }
+  .metric .num { font-family: "Playfair Display", serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1; }
+  .metric .label { font-size: 0.78rem; color: var(--muted); margin-top: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+  .section-head { margin-bottom: 3.5rem; max-width: 60ch; }
+  .section-head .eyebrow { display: block; margin-bottom: 1.1rem; }
+  .section-head h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+  .section-head p { color: var(--muted); margin-top: 1.1rem; font-size: 1.08rem; }
+
+  /* ---------- About ---------- */
+  .about { background: var(--ink); color: var(--white); }
+  .about .eyebrow { color: var(--muted-dark); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: start; }
+  .about-lead { font-family: "Playfair Display", serif; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.35; }
+  .about-body { color: var(--muted-dark); margin-top: 1.5rem; font-size: 1.05rem; }
+  .about-body p + p { margin-top: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .chip { border: 1px solid var(--line-dark); padding: 0.5rem 1rem; font-size: 0.82rem; font-weight: 500; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  .chip:hover { background: var(--white); color: var(--black); }
+  .highlight-cards { display: grid; gap: 1rem; }
+  .hl-card { border: 1px solid var(--line-dark); padding: 1.6rem; transition: transform 0.35s var(--ease), border-color 0.35s; }
+  .hl-card:hover { transform: translateX(6px); border-color: var(--white); }
+  .hl-card .hl-num { font-family: "Playfair Display", serif; font-size: 2.2rem; font-weight: 700; }
+  .hl-card .hl-text { color: var(--muted-dark); font-size: 0.92rem; margin-top: 0.3rem; }
+
+  /* ---------- Expertise grid ---------- */
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  .exp-card {
+    padding: 2rem 1.6rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    background: var(--white);
+  }
+  .exp-card::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--black);
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease);
+    z-index: 0;
+  }
+  .exp-card > * { position: relative; z-index: 1; transition: color 0.4s var(--ease); }
+  .exp-card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -20px rgba(0,0,0,0.4); z-index: 2; }
+  .exp-card:hover::before { transform: translateY(0); }
+  .exp-card:hover h3, .exp-card:hover p, .exp-card:hover .exp-no { color: var(--white); }
+  .exp-no { font-family: "Playfair Display", serif; font-size: 0.95rem; color: var(--muted); }
+  .exp-card h3 { font-size: 1.18rem; margin: 0.8rem 0 0.5rem; }
+  .exp-card p { font-size: 0.9rem; color: var(--muted); }
+  /* remove outer right/bottom doubled borders visually handled by container */
+  .exp-grid .exp-card:nth-child(4n) { border-right: 0; }
+
+  /* ---------- Research framework ---------- */
+  .framework { background: var(--paper); }
+  .steps { display: grid; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .step:first-child { border-top: 1px solid var(--line); }
+  .step:hover { padding-left: 1.5rem; background: var(--white); }
+  .step-no { font-family: "Playfair Display", serif; font-size: 2.4rem; font-weight: 700; color: var(--line); transition: color 0.4s var(--ease); }
+  .step:hover .step-no { color: var(--black); }
+  .step-title { font-family: "Playfair Display", serif; font-size: 1.4rem; font-weight: 600; }
+  .step-desc { color: var(--muted); font-size: 0.95rem; max-width: 46ch; }
+  .step-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); border: 1px solid var(--line); padding: 0.4rem 0.9rem; white-space: nowrap; }
+
+  /* ---------- Case studies ---------- */
+  .case { border-top: 1px solid var(--line); }
+  .case-tag { display: inline-block; border: 1px solid var(--black); padding: 0.4rem 1rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600; margin-bottom: 1.5rem; }
+  .case h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); max-width: 18ch; }
+  .case-sub { color: var(--muted); font-size: 1.1rem; margin-top: 1rem; max-width: 60ch; }
+  .case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 3rem; align-items: start; }
+  .insights { list-style: none; display: grid; gap: 1.2rem; }
+  .insights li { display: grid; grid-template-columns: 26px 1fr; gap: 1rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
+  .insights li:last-child { border-bottom: 0; }
+  .insights .ic { font-family: "Playfair Display", serif; font-weight: 700; }
+  .insights .it { font-weight: 600; }
+  .insights .id { color: var(--muted); font-size: 0.92rem; }
+
+  /* KPI dashboard */
+  .kpi-board { border: 1px solid var(--line); }
+  .kpi-board .kpi-head { background: var(--black); color: var(--white); padding: 1rem 1.4rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.2em; }
+  .kpi-rows { display: grid; grid-template-columns: 1fr 1fr; }
+  .kpi { padding: 1.6rem 1.4rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpi:nth-child(2n) { border-right: 0; }
+  .kpi:nth-last-child(-n+2) { border-bottom: 0; }
+  .kpi .k-num { font-family: "Playfair Display", serif; font-size: 2rem; font-weight: 700; }
+  .kpi .k-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .kpi .bar { height: 4px; background: var(--line); margin-top: 0.9rem; overflow: hidden; }
+  .kpi .bar i { display: block; height: 100%; width: 0; background: var(--black); transition: width 1.2s var(--ease); }
+
+  .case-dark { background: var(--ink); color: var(--white); }
+  .case-dark .case-sub { color: var(--muted-dark); }
+  .case-dark .case-tag { border-color: var(--white); }
+  .d2c-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3rem; border-top: 1px solid var(--line-dark); }
+  .d2c-metric { padding: 2rem 1.5rem 0 0; border-right: 1px solid var(--line-dark); }
+  .d2c-metric:last-child { border-right: 0; }
+  .d2c-metric .num { font-family: "Playfair Display", serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; }
+  .d2c-metric .label { color: var(--muted-dark); font-size: 0.82rem; margin-top: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { display: grid; gap: 0; }
+  .tl-item { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .tl-item:first-child { border-top: 1px solid var(--line); }
+  .tl-when { font-weight: 600; font-size: 0.92rem; }
+  .tl-where { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+  .tl-role { font-family: "Playfair Display", serif; font-size: 1.4rem; font-weight: 600; }
+  .tl-desc { color: var(--muted); margin-top: 0.5rem; font-size: 0.98rem; max-width: 60ch; }
+
+  /* ---------- Skills grid ---------- */
+  .skills { background: var(--paper); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .skill-col { background: var(--white); border: 1px solid var(--line); padding: 1.8rem; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  .skill-col:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -22px rgba(0,0,0,0.35); }
+  .skill-col h3 { font-size: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 1.1rem; }
+  .skill-col ul { list-style: none; display: grid; gap: 0.7rem; }
+  .skill-col li { font-size: 0.92rem; color: var(--muted); display: grid; grid-template-columns: 14px 1fr; gap: 0.6rem; }
+  .skill-col li::before { content: "—"; color: var(--black); }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--ink); color: var(--white); text-align: center; }
+  .contact h2 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 18ch; margin: 0 auto 1.3rem; }
+  .contact p { color: var(--muted-dark); font-size: 1.1rem; max-width: 50ch; margin: 0 auto 2.6rem; }
+  .contact-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact .btn-dark { background: var(--white); color: var(--black); border-color: var(--white); }
+  .contact .btn-dark::before { background: var(--black); }
+  .contact .btn-dark:hover { color: var(--white); }
+  .contact .btn-light { color: var(--white); border-color: var(--white); }
+  .contact .btn-light::before { background: var(--white); }
+  .contact .btn-light:hover { color: var(--black); }
+  .contact-detail { margin-top: 2.4rem; color: var(--muted-dark); font-size: 0.9rem; display: flex; gap: 1.6rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--black); color: var(--white); padding: 3rem 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .footer-logo { font-family: "Playfair Display", serif; font-weight: 800; font-size: 1.2rem; }
+  .footer-logo span { font-style: italic; font-weight: 400; }
+  footer .f-links { display: flex; gap: 1.5rem; }
+  footer .f-links a { color: var(--muted-dark); font-size: 0.85rem; transition: color 0.3s; }
+  footer .f-links a:hover { color: var(--white); }
+  .footer-copy { color: var(--muted-dark); font-size: 0.82rem; margin-top: 1.5rem; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .stagger > * { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .stagger.in > * { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .stagger > * { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1200px) {
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-grid .exp-card:nth-child(4n) { border-right: 1px solid var(--line); }
+    .exp-grid .exp-card:nth-child(2n) { border-right: 0; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .metric:nth-child(2n) { border-right: 0; }
+    .d2c-metrics { grid-template-columns: repeat(2, 1fr); }
+    .d2c-metric:nth-child(2n) { border-right: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed; inset: 60px 0 auto 0;
+      flex-direction: column; gap: 0;
+      background: var(--white); border-bottom: 1px solid var(--line);
+      padding: 1rem clamp(1.5rem, 5vw, 4rem) 1.5rem;
+      transform: translateY(-130%); transition: transform 0.4s var(--ease);
+      align-items: stretch;
+    }
+    .nav-links.open { transform: translateY(0); }
+    .nav-links a { padding: 0.85rem 0; }
+    .nav-toggle { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-grid .exp-card { border-right: 0 !important; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .case-cols { grid-template-columns: 1fr; gap: 2.5rem; }
+    .kpi-rows { grid-template-columns: 1fr; }
+    .kpi { border-right: 0 !important; }
+    .step { grid-template-columns: 56px 1fr; gap: 1.2rem; }
+    .step-tag { display: none; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.6rem; }
+    .d2c-metrics { grid-template-columns: 1fr 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .contact-detail { flex-direction: column; gap: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg" id="gridBg"></div>
+<div class="grid-fade"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">Vismay <span>Pujari</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#framework">Framework</a>
+    <a href="#practo">Case Studies</a>
+    <a href="#experience">Experience</a>
+    <a href="Vismay_Pujari_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap" id="top">
+  <div class="hero-credibility reveal">
+    <span class="dot"></span>
+    <span class="hero-name">Vismay Divakar Pujari</span>
+    <span class="eyebrow" style="letter-spacing:0.2em;">— Marketing Research &amp; Consumer Insights</span>
+  </div>
+  <h1 class="reveal">
+    <span class="typed-wrap"><span class="typed" id="typed"></span></span>
+  </h1>
+  <p class="hero-lede reveal">
+    I translate consumer behavior into commercial strategy — designing rigorous
+    research, modeling the data, and turning insight into decisions that move
+    brands forward.
+  </p>
+  <div class="hero-actions reveal">
+    <a href="#practo" class="btn btn-dark">View case studies <span class="arrow">→</span></a>
+    <a href="#contact" class="btn btn-light">Get in touch</a>
+  </div>
+
+  <div class="metrics stagger">
+    <div class="metric"><div class="num" data-count="195">0</div><div class="label">Survey Respondents</div></div>
+    <div class="metric"><div class="num" data-count="15" data-suffix="+">0</div><div class="label">Competitors Analyzed</div></div>
+    <div class="metric"><div class="num" data-count="500" data-suffix="+">0</div><div class="label">Reviews Mined</div></div>
+    <div class="metric"><div class="num">₹1.7L</div><div class="label">Revenue Generated</div></div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 — About</span>
+      <h2>Insight is only useful when it changes a decision.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-lead">
+          I'm a marketing research and consumer insights professional who sits
+          at the intersection of data, behavior, and strategy.
+        </p>
+        <div class="about-body">
+          <p>
+            My approach pairs methodological rigor — survey design, segmentation,
+            statistical modeling — with a strategist's instinct for the question
+            that actually matters. I've mined 500+ reviews, surveyed nearly 200
+            consumers, and built K-means segmentation models to find the signal
+            in the noise.
+          </p>
+          <p>
+            Currently pursuing the PGP-MT at Scaler School of Business, I blend
+            academic frameworks with hands-on operating experience — including
+            building a D2C venture from zero to ₹1.7L in eight weeks.
+          </p>
+        </div>
+        <div class="chips">
+          <span class="chip">Consumer Insights</span>
+          <span class="chip">Survey Design</span>
+          <span class="chip">K-means Clustering</span>
+          <span class="chip">Competitive Analysis</span>
+          <span class="chip">Segmentation</span>
+          <span class="chip">Go-to-Market</span>
+          <span class="chip">Brand Strategy</span>
+          <span class="chip">Data Storytelling</span>
+        </div>
+      </div>
+      <div class="highlight-cards stagger">
+        <div class="hl-card">
+          <div class="hl-num">195</div>
+          <div class="hl-text">primary survey respondents analyzed across the Practo study</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num">K-means</div>
+          <div class="hl-text">clustering used to build a needs-based consumer segmentation</div>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num">₹1.7L</div>
+          <div class="hl-text">D2C revenue generated in 8 weeks with 50K+ organic reach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">02 — Core Expertise</span>
+      <h2>The toolkit behind the insight.</h2>
+      <p>Twelve capabilities spanning the full arc from research design to strategic recommendation.</p>
+    </div>
+    <div class="exp-grid stagger">
+      <div class="exp-card"><div class="exp-no">01</div><h3>Survey Design</h3><p>Instrument design, sampling, and methodology that asks the right question cleanly.</p></div>
+      <div class="exp-card"><div class="exp-no">02</div><h3>Consumer Behavior</h3><p>Decoding motivations, triggers, and barriers behind real purchase decisions.</p></div>
+      <div class="exp-card"><div class="exp-no">03</div><h3>Market Segmentation</h3><p>K-means and needs-based clustering to find audiences worth winning.</p></div>
+      <div class="exp-card"><div class="exp-no">04</div><h3>Competitive Intelligence</h3><p>Landscape mapping and positioning audits across 15+ players.</p></div>
+      <div class="exp-card"><div class="exp-no">05</div><h3>Qualitative Research</h3><p>Interviews, review mining, and thematic synthesis that surfaces the why.</p></div>
+      <div class="exp-card"><div class="exp-no">06</div><h3>Quantitative Analysis</h3><p>Statistical testing and modeling to separate signal from noise.</p></div>
+      <div class="exp-card"><div class="exp-no">07</div><h3>Brand Positioning</h3><p>Sharpening the point of difference into a defensible market stance.</p></div>
+      <div class="exp-card"><div class="exp-no">08</div><h3>Go-to-Market</h3><p>Targeting, messaging, and launch strategy grounded in evidence.</p></div>
+      <div class="exp-card"><div class="exp-no">09</div><h3>Data Visualization</h3><p>Dashboards and visuals that make findings impossible to ignore.</p></div>
+      <div class="exp-card"><div class="exp-no">10</div><h3>Journey Mapping</h3><p>Mapping the end-to-end experience to locate friction and opportunity.</p></div>
+      <div class="exp-card"><div class="exp-no">11</div><h3>Pricing Research</h3><p>Willingness-to-pay and value perception studies that inform pricing.</p></div>
+      <div class="exp-card"><div class="exp-no">12</div><h3>Trend Forecasting</h3><p>Reading category signals to anticipate where demand moves next.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="framework" id="framework">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">03 — Research Framework</span>
+      <h2>A seven-step path from question to recommendation.</h2>
+      <p>The repeatable process I run on every engagement — disciplined, transparent, decision-first.</p>
+    </div>
+    <div class="steps stagger">
+      <div class="step"><div class="step-no">01</div><div><div class="step-title">Define the Question</div><div class="step-desc">Frame the real business decision the research needs to inform.</div></div><div class="step-tag">Scope</div></div>
+      <div class="step"><div class="step-no">02</div><div><div class="step-title">Secondary Research</div><div class="step-desc">Map the landscape — market, competitors, and existing evidence.</div></div><div class="step-tag">Context</div></div>
+      <div class="step"><div class="step-no">03</div><div><div class="step-title">Methodology Design</div><div class="step-desc">Choose methods, build instruments, and define the sample.</div></div><div class="step-tag">Design</div></div>
+      <div class="step"><div class="step-no">04</div><div><div class="step-title">Data Collection</div><div class="step-desc">Field surveys, interviews, and review mining at scale.</div></div><div class="step-tag">Fieldwork</div></div>
+      <div class="step"><div class="step-no">05</div><div><div class="step-title">Analysis &amp; Modeling</div><div class="step-desc">Run statistical analysis and clustering to find the structure.</div></div><div class="step-tag">Analyze</div></div>
+      <div class="step"><div class="step-no">06</div><div><div class="step-title">Insight Synthesis</div><div class="step-desc">Distill findings into a sharp, defensible point of view.</div></div><div class="step-tag">Synthesize</div></div>
+      <div class="step"><div class="step-no">07</div><div><div class="step-title">Strategic Recommendation</div><div class="step-desc">Translate insight into the decision and the action that follows.</div></div><div class="step-tag">Act</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTO CASE STUDY -->
+<section class="case" id="practo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="case-tag">Case Study — Healthcare</span>
+      <h2>Practo: decoding what patients really want from digital healthcare.</h2>
+      <p class="case-sub">
+        A mixed-method study of nearly 200 consumers and 500+ reviews to uncover
+        the unmet needs driving adoption of telehealth and online appointment
+        booking — and where Practo could win.
+      </p>
+    </div>
+    <div class="case-cols">
+      <div class="reveal">
+        <ul class="insights">
+          <li><span class="ic">A</span><div><div class="it">Trust outranks convenience</div><div class="id">Perceived doctor credibility was the #1 driver of booking — ahead of price or speed.</div></div></li>
+          <li><span class="ic">B</span><div><div class="it">Three distinct segments emerged</div><div class="id">K-means clustering on 195 respondents revealed convenience-seekers, trust-first patients, and price-sensitive users.</div></div></li>
+          <li><span class="ic">C</span><div><div class="it">Review friction is a leak</div><div class="id">500+ reviews showed post-consultation follow-up as the most common complaint across 15+ competitors.</div></div></li>
+          <li><span class="ic">D</span><div><div class="it">Positioning whitespace</div><div class="id">No competitor owned "trusted continuity of care" — a clear strategic opening.</div></div></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="kpi-board">
+          <div class="kpi-head">Research Dashboard</div>
+          <div class="kpi-rows">
+            <div class="kpi"><div class="k-num" data-count="195">0</div><div class="k-label">Survey respondents</div><div class="bar"><i data-fill="100%"></i></div></div>
+            <div class="kpi"><div class="k-num" data-count="3">0</div><div class="k-label">Consumer segments</div><div class="bar"><i data-fill="60%"></i></div></div>
+            <div class="kpi"><div class="k-num" data-count="15" data-suffix="+">0</div><div class="k-label">Competitors analyzed</div><div class="bar"><i data-fill="78%"></i></div></div>
+            <div class="kpi"><div class="k-num" data-count="500" data-suffix="+">0</div><div class="k-label">Reviews mined</div><div class="bar"><i data-fill="92%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D2C CASE STUDY -->
+<section class="case-dark" id="d2c">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="case-tag">Case Study — Direct-to-Consumer</span>
+      <h2>D2C venture: zero to ₹1.7L in eight weeks.</h2>
+      <p class="case-sub">
+        Built and launched a direct-to-consumer brand from scratch — owning
+        research, positioning, content, and growth — and proved demand with
+        organic-first distribution.
+      </p>
+    </div>
+    <div class="d2c-metrics stagger">
+      <div class="d2c-metric"><div class="num">₹1.7L</div><div class="label">Revenue in 8 weeks</div></div>
+      <div class="d2c-metric"><div class="num" data-count="50" data-suffix="K+">0</div><div class="label">Organic reach</div></div>
+      <div class="d2c-metric"><div class="num" data-count="8">0</div><div class="label">Weeks to traction</div></div>
+      <div class="d2c-metric"><div class="num">100%</div><div class="label">Organic distribution</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">04 — Experience</span>
+      <h2>Where the work has taken me.</h2>
+    </div>
+    <div class="timeline stagger">
+      <div class="tl-item">
+        <div><div class="tl-when">Sep 2025 — May 2027</div><div class="tl-where">Scaler School of Business</div></div>
+        <div><div class="tl-role">PGP-MT — Management Trainee Program</div><div class="tl-desc">Building rigorous foundations in marketing research, analytics, and strategy while running live consumer-insight projects.</div></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-when">2024 — 2025</div><div class="tl-where">Independent Venture</div></div>
+        <div><div class="tl-role">Founder — D2C Brand</div><div class="tl-desc">Owned research, positioning, and growth end-to-end; generated ₹1.7L in revenue and 50K+ organic reach in eight weeks.</div></div>
+      </div>
+      <div class="tl-item">
+        <div><div class="tl-when">Research Project</div><div class="tl-where">Practo Study</div></div>
+        <div><div class="tl-role">Consumer Insights Researcher</div><div class="tl-desc">Designed and ran a mixed-method study — 195 respondents, K-means segmentation, 15+ competitor and 500+ review analysis.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">05 — Skills</span>
+      <h2>Capabilities across the research-to-strategy stack.</h2>
+    </div>
+    <div class="skills-grid stagger">
+      <div class="skill-col">
+        <h3>Research</h3>
+        <ul>
+          <li>Survey &amp; questionnaire design</li>
+          <li>Qualitative interviews</li>
+          <li>Review &amp; sentiment mining</li>
+          <li>Competitive landscape audits</li>
+          <li>Sampling &amp; methodology</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Analytics</h3>
+        <ul>
+          <li>K-means clustering</li>
+          <li>Segmentation modeling</li>
+          <li>Statistical analysis</li>
+          <li>Excel / Sheets modeling</li>
+          <li>Data cleaning &amp; wrangling</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Strategy</h3>
+        <ul>
+          <li>Brand positioning</li>
+          <li>Go-to-market planning</li>
+          <li>Market sizing &amp; opportunity</li>
+          <li>Pricing &amp; value research</li>
+          <li>Insight-to-action synthesis</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Design &amp; Comms</h3>
+        <ul>
+          <li>Data visualization</li>
+          <li>Dashboard design</li>
+          <li>Report &amp; deck storytelling</li>
+          <li>Content &amp; social growth</li>
+          <li>Stakeholder presentation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--muted-dark);">06 — Contact</span>
+      <h2>Let's turn your market question into a clear decision.</h2>
+      <p>Open to research collaborations, consumer-insight projects, and strategy roles. Let's talk.</p>
+      <div class="contact-actions">
+        <a href="mailto:vismaypujari@gmail.com" class="btn btn-dark">Email me <span class="arrow">→</span></a>
+        <a href="Vismay_Pujari_Resume.pdf" target="_blank" rel="noopener" download class="btn btn-light">Download Resume</a>
+        <a href="https://linkedin.com/in/vismaypujari9b85ba1aa" target="_blank" rel="noopener" class="btn btn-light">LinkedIn</a>
+      </div>
+      <div class="contact-detail">
+        <span>vismaypujari@gmail.com</span>
+        <span>+91 93247 54118</span>
+        <span>linkedin.com/in/vismaypujari9b85ba1aa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-logo">Vismay <span>Pujari</span></div>
+      <div class="f-links">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#practo">Case Studies</a>
+        <a href="Vismay_Pujari_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:vismaypujari@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/vismaypujari9b85ba1aa" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; <span id="year"></span> Vismay Divakar Pujari · Marketing Research &amp; Consumer Insights · Built with rigor.</p>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Footer year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Nav scroll state + mobile toggle ---------- */
+  const nav = document.getElementById("nav");
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 24);
+  }, { passive: true });
+
+  navToggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    })
+  );
+
+  /* ---------- Typewriter ---------- */
+  (function typewriter() {
+    const el = document.getElementById("typed");
+    const phrases = [
+      "Turning data into decisions.",
+      "Decoding consumer behavior.",
+      "Research that moves markets."
+    ];
+    let p = 0, c = 0, deleting = false;
+    function tick() {
+      const word = phrases[p];
+      el.textContent = word.slice(0, c);
+      if (!deleting && c < word.length) {
+        c++;
+        setTimeout(tick, 55);
+      } else if (!deleting && c === word.length) {
+        if (p === phrases.length - 1) { el.classList.add("done"); return; }
+        deleting = true;
+        setTimeout(tick, 1600);
+      } else if (deleting && c > 0) {
+        c--;
+        setTimeout(tick, 28);
+      } else {
+        deleting = false;
+        p++;
+        setTimeout(tick, 300);
+      }
+    }
+    tick();
+  })();
+
+  /* ---------- Parallax drift on grid ---------- */
+  const gridBg = document.getElementById("gridBg");
+  let mx = 0, my = 0, sy = 0;
+  function applyGrid() {
+    gridBg.style.transform =
+      `translate(${mx * 18}px, ${(my * 18) + (sy * 0.05)}px)`;
+  }
+  window.addEventListener("mousemove", (e) => {
+    mx = (e.clientX / window.innerWidth) - 0.5;
+    my = (e.clientY / window.innerHeight) - 0.5;
+    applyGrid();
+  }, { passive: true });
+  window.addEventListener("scroll", () => { sy = window.scrollY; applyGrid(); }, { passive: true });
+
+  /* ---------- Scroll reveal (with stagger) ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const t = entry.target;
+      t.classList.add("in");
+      if (t.classList.contains("stagger")) {
+        [...t.children].forEach((child, i) => {
+          child.style.transitionDelay = (i * 70) + "ms";
+        });
+      }
+      io.unobserve(t);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".reveal, .stagger").forEach(el => io.observe(el));
+
+  /* ---------- Count-up numbers ---------- */
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || "";
+      const dur = 1400;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + (t === 1 ? suffix : "");
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
+
+  /* ---------- KPI bars fill on view ---------- */
+  const barIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll("[data-fill]").forEach(bar => {
+        bar.style.width = bar.dataset.fill;
+      });
+      barIO.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll(".kpi-board").forEach(b => barIO.observe(b));
+</script>
+</body>
+</html>
